@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify your email | Deck Central</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --ink: #18202c;
+      --muted: #5f6c7b;
+      --panel: #ffffff;
+      --line: #d9e0ea;
+      --accent: #0b6f8f;
+      --accent-dark: #084f66;
+      --warn-bg: #fff8e5;
+      --warn-line: #e8c66b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(92vw, 620px);
+      padding: 40px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 24px 70px rgba(32, 47, 73, 0.14);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .email {
+      display: inline-block;
+      max-width: 100%;
+      margin: 2px 0 20px;
+      padding: 8px 10px;
+      overflow-wrap: anywhere;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      color: var(--ink);
+      background: #f9fbfd;
+      font-weight: 650;
+    }
+
+    .notice {
+      margin: 22px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--warn-line);
+      border-radius: 6px;
+      background: var(--warn-bg);
+      color: #5c4915;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .button.secondary {
+      background: #ffffff;
+      color: var(--accent);
+    }
+
+    .button.secondary:hover {
+      background: #eef8fb;
+      color: var(--accent-dark);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Verify your email</h1>
+    <p>Deck Central needs a verified email address before Axis receives your login.</p>
+    <p>We sent a verification link to:</p>
+    <div class="email" id="email">your email address</div>
+    <p>Open the email from Auth0 and confirm your address. After that, continue below or reopen Deck Central.</p>
+    <div class="notice">If you continue before verifying the email, you will be sent back here.</div>
+    <div class="actions">
+      <a class="button" id="continue" href="https://deck-central-hpearubatillbelzer.axisapps.io/">Continue after verification</a>
+      <a class="button secondary" href="https://deck-central-hpearubatillbelzer.axisapps.io/">Open Deck Central</a>
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const email = params.get("email");
+    const state = params.get("state");
+
+    if (email) {
+      document.getElementById("email").textContent = email;
+    }
+
+    if (state) {
+      const continueUrl = new URL("https://hpenber.eu.auth0.com/continue");
+      continueUrl.searchParams.set("state", state);
+      document.getElementById("continue").href = continueUrl.toString();
+    }
+  </script>
+</body>
+</html>
